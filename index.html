@@ -230,32 +230,32 @@
             <li class="story s-ship">
               <p class="short">I built the first version in five days and released it for macOS on January 18, 2026.</p>
               <div class="full">
-                <p>I built the first version in five days and released it for macOS on January 18, 2026. A week later Hackaday wrote about it.</p>
+                <p>I built the first version in five days and released it for macOS on January 18, 2026. A week later Hackaday wrote about it. Version 2 runs on macOS, Windows and Linux.</p>
               </div>
             </li>
             <li class="story s-how">
-              <p class="short">A C++ app on the DSi streams your strokes to a hub on your computer, and the iPhone app plays them back in AR.</p>
+              <p class="short">A C++ app on the DSi sends your drawing to a hub on your computer, and the iPhone app plays it back in AR.</p>
               <div class="full">
-                <p>A homebrew app on the DSi, written in C++, streams your stylus strokes to a Spring Boot hub on your computer. A Python vision engine cleans up the strokes, redraws them as an image, and uses Gemini to work out what you drew. The iPhone app, built in Swift with ARKit, pairs with the hub by scanning a QR code and plays the drawing on a real surface.</p>
+                <p>A homebrew app on the DSi, written in C++, sends each frame you draw to a Spring Boot hub on your computer. A Python vision engine cleans up the strokes and redraws them as images, and Gemini can name what you drew. The iPhone app, built in Swift with ARKit, pairs with the hub by scanning a QR code and plays the drawing on a real surface.</p>
                 <p class="tags">C++, Java, Spring Boot, Python, Gemini, Swift, ARKit</p>
               </div>
             </li>
             <li class="story s-dsi">
-              <p class="short">I had to work around the DSi's unreliable Wi-Fi, its slow processor and the warning pages it can't get past.</p>
+              <p class="short">The DSi can't use HTTPS and the iPhone requires it, so I connected them through two separate tunnels.</p>
               <div class="full">
-                <p>The DSi is a handheld from 2008 and its Wi-Fi is unreliable, so the stylus points stream over UDP, and the stray points its slow processor throws when it lags get filtered out to keep lines continuous. It also can't get past the warning pages tunnelling services show, so custom HTTP headers get it through and the hub handles the encryption for it.</p>
-                <p class="tags">UDP, HTTP, SSL termination</p>
+                <p>The DSi is a handheld from 2008 and can't use HTTPS, while the iPhone requires it. I used two tunnels: the DSi sends each frame to the hub over plain HTTP, and the iPhone loads the animation over HTTPS. The touch screen can also report stray points when the stylus lifts, so I filter out jumps too long to be part of a stroke.</p>
+                <p class="tags">HTTP, HTTPS, ngrok, Cloudflare Tunnel</p>
               </div>
             </li>
             <li class="story s-maint">
-              <p class="short">It's open source and I'm its only maintainer, working through more than 70 issues from a full review of the code.</p>
+              <p class="short">It's open source and I'm its only maintainer. I reviewed the whole codebase and worked through more than 70 issues.</p>
               <div class="full">
-                <p>It's open source under the MIT licence, and I'm its only maintainer. I review every pull request myself. I went back through the whole codebase and filed more than 70 issues for what needs fixing, and I'm working through them, starting with CI, which now builds every pull request and only releases from tags. Windows and Linux builds and an Android app are on the roadmap.</p>
+                <p>It's open source under the MIT licence, and I'm its only maintainer. I review every pull request myself. I went back through the whole codebase, filed more than 70 issues and worked through all of them. CI now builds and tests every pull request on macOS, Windows and Linux, and prepares each release from a tag. An Android app is on the roadmap.</p>
                 <p class="tags">GitHub Actions, devkitARM</p>
               </div>
             </li>
           </ul>
-          <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener" data-t="aether link=repo">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener" data-t="aether link=appstore">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener" data-t="aether link=download">Download for macOS</a></p>
+          <p class="links"><a href="https://github.com/das-bhaskar/AetherShell" target="_blank" rel="noopener" data-t="aether link=repo">Source on GitHub</a><a href="https://apps.apple.com/us/app/aethershell/id6757910723" target="_blank" rel="noopener" data-t="aether link=appstore">iPhone app</a><a href="https://github.com/das-bhaskar/AetherShell/releases/latest" target="_blank" rel="noopener" data-t="aether link=download">Download for macOS, Windows and Linux</a></p>
         </li>
         <li><a class="t mk" href="https://github.com/das-bhaskar/Conco-ordinates" target="_blank" rel="noopener" data-t="project id=conco">Conco-ordinates</a><span class="date">2026</span>
           <p class="d">A campus navigation app for Concordia. I led the team of 12, built the indoor and outdoor routing myself, and tracked down the crashes that came from fast location updates.</p></li>

@@ -33,13 +33,15 @@
 
   /* ---------- Sending ---------- */
   const flush = () => {
-    if (!window.umami) return;
+    if (typeof window.umami?.track !== "function") return;
     while (queue.length) {
       const [name, data] = queue.shift();
       window.umami.track(name, data);
     }
   };
-  document.getElementById("umami")?.addEventListener("load", flush);
+  // The tag's id must not be "umami": browsers expose ids as globals, so window.umami would be
+  // the tag itself and Umami would never install its own API there.
+  document.getElementById("umami-script")?.addEventListener("load", flush);
 
   const track = (name, data) => {
     if (name === "story") { lastStory = data.id; storiesRead += 1; }
@@ -141,8 +143,8 @@
   }, 1000);
 
   /* ---------- Where that time went ----------
-     Each second of active reading is credited to the section in the middle of the screen
-     (or "intro" above the first one), and to the story or project there, if any.
+     Each second of active reading is credited to the section in the middle of the screen,
+     and to the story or project there, if any. Time above the first section isn't credited.
      When the visitor leaves (closes the tab, switches away or locks the phone), one
      "reading" event sends the totals, in ranges so the dashboard can group them:
        experience, projects, skills, contact   0, 1-5, 5-15, 15-30, 30-60, 60-120 or 120+ seconds

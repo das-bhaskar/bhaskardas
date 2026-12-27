@@ -65,6 +65,8 @@ if re.search(r"\+?\d[\d ().-]{8,}\d", re.sub(r"\d{4}-\d{2}-\d{2}|v=\d+", "", tex
 EVENTS = {"resume", "contact", "project", "aether", "video", "nav"}
 for page in pages:
     html = read(page)
+    if re.search(r'\bid="(?:umami|track)"', html):
+        problems.append(f"{page.name}: an element with id umami or track hides the analytics global of that name")
     if "UMAMI-WEBSITE-ID" in html:
         problems.append(f"{page.name}: put the real Umami website ID in data-website-id")
     for t in re.findall(r'data-t="([^"]+)"', html):

@@ -4,7 +4,8 @@
 
   const root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const track = (name, data) => { if (typeof window.track === "function") window.track(name, data); };
+  // Analytics must never break the page: a failure here is ignored.
+  const track = (name, data) => { try { window.track?.(name, data); } catch (e) {} };
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
